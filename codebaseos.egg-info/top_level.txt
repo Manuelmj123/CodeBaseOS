@@ -1,0 +1,7 @@
+adapters
+agents
+cli
+config
+core
+mcp
+skills

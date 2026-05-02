@@ -1,0 +1,59 @@
+project:
+  name: null
+  root_path: "."
+
+scan:
+  ignore_dirs:
+    - ".git"
+    - ".venv"
+    - "venv"
+    - "node_modules"
+    - "bin"
+    - "obj"
+    - "dist"
+    - "build"
+    - "__pycache__"
+    - ".pytest_cache"
+    - "examples"
+  max_depth: 8
+
+agents:
+  architecture: true
+  diagram: true
+  review: true
+  debugging: true
+
+skills:
+  repo_scanner: true
+  project_detector: true
+  dependency_mapper: true
+  docker_detector: true
+  git_analyzer: true
+  mermaid_generator: true
+
+mcp_servers:
+  filesystem:
+    enabled: true
+    description: "Allows Claude to inspect files and folders inside the target repository."
+
+  git:
+    enabled: true
+    description: "Allows Claude to inspect Git status, diffs, commits, and branch history."
+
+  docker:
+    enabled: false
+    description: "Allows Claude to inspect local Docker containers, compose services, and logs."
+
+  database:
+    enabled: false
+    description: "Allows Claude to inspect database schemas and metadata."
+
+  rabbitmq:
+    enabled: false
+    description: "Allows Claude to inspect RabbitMQ exchanges, queues, bindings, and message topology."
+
+outputs:
+  architecture: "outputs/architecture.md"
+  diagram: "outputs/diagram.mmd"
+  review: "outputs/review.md"
+  debug: "outputs/debug.md"

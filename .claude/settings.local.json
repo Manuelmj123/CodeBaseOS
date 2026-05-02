@@ -1,0 +1,7 @@
+{
+  "enabledMcpjsonServers": [
+    "codebaseos",
+    "filesystem",
+    "git"
+  ]
+}
